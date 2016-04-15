@@ -1,4 +1,5 @@
 This page describes how to set up the initial project with IntelliJ.
+
 1) File -> New -> Project from Version Control -> GitHub
    Log in with your GitHub account
 2) Import Project from external model -> Maven
