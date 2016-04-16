@@ -1,0 +1,20 @@
+### General Informations:
+FritzBox connected to  
++ PC via WLAN  
++ Rover via LAN Cable  
+
+Rover Hostname: _rover-mk-ii_   
+Rover IpAddr: _192.168.178.63_ (set to static IP Address in FritzBox by me)   
+ 
+Username: _pi_   
+Password: _raspberry_   
+
+***
+### How to move the rover
+* Build the project. Output should be a file named: `webapp-0.1.0-SNAPSHOT-jar-with-dependencies.java`
+* Upload the builded file via SFTP to home folder of user pi (on the rover). 
+* Open a SSH connection to the rover (credentials see above) and execute the uploaded file via the following command:
+* `sudo java –jar webapp-0.1.0-SNAPSHOT-jar-with-dependencies.java`
+* Run Firefox or IE and connect to `192.168.178.63:8000`
+* Now we can move the rover by means of the buttons.
+* Run Firefox or IE and connect to `192.168.178.63:8001` to download the video stream.
