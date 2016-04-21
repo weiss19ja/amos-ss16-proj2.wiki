@@ -21,6 +21,6 @@ Password: _raspberry_
 * Now we can move the rover by means of the buttons.
 
 ### How to access the Camera
-* Execute the 'Jar-File' like explained above
-* Open VLC Media Player, goto 'Medien --> Netzwerkstream öffnen' and enter '192.168.178.63:8001'
+* Execute the _Jar-File_ like explained above
+* Open VLC Media Player, goto _Medien --> Netzwerkstream öffnen_ and enter `192.168.178.63:8001`
 * Now you can see your environment with a delay of ~5 Seconds ;)
