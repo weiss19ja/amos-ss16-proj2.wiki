@@ -1,11 +1,12 @@
 ### General Informations:
 FritzBox connected to  
 + PC via WLAN  
-    Wlan is called Fritz!Box 4020 RR, instead of typing in the password, press the "WPS" button on the router
+    WLAN is called Fritz!Box 4020 RR, instead of typing in the password, press the "WPS" button on the router
 + Rover via LAN Cable  
 
 Rover Hostname: _rover-mk-ii_   
-Rover IpAddr: _192.168.178.63_ (set to static IP Address in FritzBox by me)   
+Rover IpAddr: _192.168.178.63_ (set to static IP Address in FritzBox by Max)   
+Hint: Switch the rover on before connecting to it ;)
  
 Username: _pi_   
 Password: _raspberry_   
