@@ -19,4 +19,8 @@ Password: _raspberry_
 * `sudo java –jar webapp-0.1.0-SNAPSHOT-jar-with-dependencies.java`
 * Run Firefox or IE and connect to `192.168.178.63:8000`
 * Now we can move the rover by means of the buttons.
-* Run Firefox or IE and connect to `192.168.178.63:8001` to download the video stream.
+
+### How to access the Camera
+* Execute the 'Jar-File' like explained above
+* Open VLC Media Player, goto 'Medien --> Netzwerkstream öffnen' and enter '192.168.178.63:8001'
+* Now you can see your environment with a delay of ~5 Seconds ;)
