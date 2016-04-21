@@ -1,6 +1,7 @@
 ### General Informations:
 FritzBox connected to  
 + PC via WLAN  
+    Wlan is called Fritz!Box 4020 RR, instead of typing in the password, press the "WPS" button on the router
 + Rover via LAN Cable  
 
 Rover Hostname: _rover-mk-ii_   
