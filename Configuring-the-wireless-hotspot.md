@@ -1,6 +1,7 @@
 # Driver Installation
 
-_Note: In a previous version we installed udhcpd. We completely ditched this approach in favor of dnsmasq._
+_Note: In a previous version of this manual we installed udhcpd. We completely ditched this approach in favor of dnsmasq._
+
 First, install the following two packages: `hostapd dnsmasq`. The binary of the `hostapd` package will be replaced by our custom version in the next step. If you somehow feel attached to it, you should probably save it somewhere else now.
 
 We need to find out the name of the wireless interface via `ifconfig`. The default is `wlan0` but based on kernel version and available network interfaces this may differ.
