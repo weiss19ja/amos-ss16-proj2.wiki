@@ -64,3 +64,9 @@ Now we can start the services to test the setup:
     # service hostapd start
     # service dnsmasq start
 
+# Troubleshooting
+
+* DNSmasq logs to /var/log/daemon.log
+* `# service hostapd status` shows whether hostapd is still there
+* `# hostapd -dd /etc/hostapd/hostapd.conf` starts hostapd in debug mode
+* if DNS is not working, use `# ifconfig` to check if `wlan0` really uses IP 192.168.0.1. If not, fix it with `# ifconfig wlan0 192.168.0.1` 
