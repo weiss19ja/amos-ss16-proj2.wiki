@@ -1,8 +1,10 @@
-# Basics
+# Driver Installation
 
 First, install the following two packages: `hostapd udhcpd`
 
 We need to find out the name of the wireless interface via `ifconfig`. The default is `wlan0` but based on kernel version and available network interfaces this may differ.
+
+Second, we need a driver that supports access point mode for the Edimax Wireless stick. Use the `lsusb` command to check the chipset of the dongle. If it's RTL8188CUS, you've found the right manual!
 
 # DHCP daemon
 
