@@ -1,6 +1,10 @@
+# Basics
+
 First, install the following two packages: `hostapd udhcpd`
 
 We need to find out the name of the wireless interface via `ifconfig`. The default is `wlan0` but based on kernel version and available network interfaces this may differ.
+
+# DHCP daemon
 
 Then configure the DHCP daemon via /etc/udhcpd.conf:
 
@@ -20,3 +24,7 @@ The Pi should have the static IP address 192.168.0.1. This should be set on boot
     iface wlan0 inet static
       address 192.168.0.1
       netmask 255.255.255.0
+
+Uncomment `allow-hotplug` and `wpa-conf` for this interface.
+
+# hostapd configuration
