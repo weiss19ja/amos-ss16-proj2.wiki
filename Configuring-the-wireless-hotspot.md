@@ -6,6 +6,8 @@ We need to find out the name of the wireless interface via `ifconfig`. The defau
 
 Second, we need a driver that supports access point mode for the Edimax Wireless stick. Use the `lsusb` command to check the chipset of the dongle. If it's RTL8188CUS, you've found the right manual!
 
+Get the driver package for Linux from [the Realtek site](http://www.realtek.com.tw/downloads/downloadsView.aspx?Langid=1&PNid=21&PFid=48&Level=5&Conn=4&DownTypeID=3&GetDown=false). Push it to the Pi via `scp`. Unpack the zip, and the file `wpa_supplicant_hostapd-0.8-rtw_r7457.20130812.tar.gz` in the directory `RTL8188C_8192C_USB_linux_4.0.2_9000.20130911/wpa_supplicant_hostapd`. The newly unpacked directory contains a `hostapd` directory. `make` the software within & get a coffee. `make install` the software as root.
+
 # DHCP daemon
 
 Then configure the DHCP daemon via /etc/udhcpd.conf:
