@@ -36,7 +36,7 @@ Uncomment `allow-hotplug` and `wpa-conf` for this interface.
 For now we will create a secured network. We can later change this to allow everyone access to the rover. Edit /etc/hostapd/hostapd.conf:
 
     interface=wlan0
-    driver=nl80211
+    driver=rtl871xdrv
     ssid=ROVER
     hw_mode=g
     channel=6
@@ -44,7 +44,7 @@ For now we will create a secured network. We can later change this to allow ever
     auth_algs=1
     ignore_broadcast_ssid=0
     wpa=2
-    wpa_passphrase="n0t 53cur3"
+    wpa_passphrase=passphrase
     wpa_key_mgmt=WPA-PSK
     wpa_pairwise=TKIP
     rsn_pairwise=CCMP
@@ -56,3 +56,9 @@ As a next step, the hostap daemon should be enabled in /etc/default/hostapd:
     DAEMON_CONF="/etc/hostapd/hostapd.conf"
 
 # Starting the services
+
+Now we can start the services to test the setup:
+
+    # service hostapd start
+    # service udhcpd start
+
