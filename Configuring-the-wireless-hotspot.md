@@ -28,3 +28,24 @@ The Pi should have the static IP address 192.168.0.1. This should be set on boot
 Uncomment `allow-hotplug` and `wpa-conf` for this interface.
 
 # hostapd configuration
+
+For now we will create a secured network. We can later change this to allow everyone access to the rover. Edit /etc/hostapd/hostapd.conf:
+
+    interface=wlan0
+    driver=nl80211
+    ssid=ROVER
+    hw_mode=g
+    channel=6
+    macaddr_acl=0
+    auth_algs=1
+    ignore_broadcast_ssid=0
+    wpa=2
+    wpa_passphrase="n0t 53cur3"
+    wpa_key_mgmt=WPA_PSK
+    wpa_pairwise=TKIP
+    rsn_pairwise=CCMP
+
+Remember not to use the actual `wpa_passphrase` from above, use your own password!
+    
+As a next step, the hostap daemon should be enabled in /etc/default/hostapd:
+
