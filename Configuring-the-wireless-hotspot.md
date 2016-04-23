@@ -1,6 +1,6 @@
 # Driver Installation
 
-First, install the following two packages: `hostapd udhcpd`
+First, install the following two packages: `hostapd udhcpd`. The binary of the `hostapd` package will be replaced by our custom version in the next step. If you somehow feel attached to it, you should probably save it somewhere else now.
 
 We need to find out the name of the wireless interface via `ifconfig`. The default is `wlan0` but based on kernel version and available network interfaces this may differ.
 
