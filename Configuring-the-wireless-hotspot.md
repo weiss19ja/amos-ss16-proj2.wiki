@@ -8,9 +8,9 @@ Second, we need a driver that supports access point mode for the Edimax Wireless
 
 Get the driver package for Linux from [the Realtek site](http://www.realtek.com.tw/downloads/downloadsView.aspx?Langid=1&PNid=21&PFid=48&Level=5&Conn=4&DownTypeID=3&GetDown=false). Push it to the Pi via `scp`. Unpack the zip, and the file `wpa_supplicant_hostapd-0.8-rtw_r7457.20130812.tar.gz` in the directory `RTL8188C_8192C_USB_linux_4.0.2_9000.20130911/wpa_supplicant_hostapd`. The newly unpacked directory contains a `hostapd` directory. `make` the software within & get a coffee. `make install` the software as root.
 
-The daemon will be installed to `/usr/local/bin/hostapd`. However, the SysVInit service we will use later references `/usr/local/sbin`. To make our patched version of the binary available, issue the following commands:
+The daemon will be installed to `/usr/local/bin/hostapd`. However, the SysVInit service we will use later references `/usr/local/sbin`. To make our patched version of the binary available, issue the following command:
 
-    TODO
+    # ln -sf /usr/local/bin/hostapd /usr/sbin/hostapd
 
 # DHCP daemon
 
