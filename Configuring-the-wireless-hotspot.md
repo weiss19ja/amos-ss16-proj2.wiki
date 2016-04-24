@@ -84,5 +84,5 @@ Our webserver needs to listen to port 80 in order to not append the portnumber t
 
 # Not yet working
 
-* https protocol is currently not working with our server. As a result we cannot connect to https urls or bookmarks
+* `https` protocol is currently not working with our server. As a result we cannot connect to `https` urls or bookmarks
 * Androids connection check realizes that the rover is not connected to the www and redirects the traffic to UTMS
