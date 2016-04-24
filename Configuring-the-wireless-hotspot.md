@@ -65,9 +65,24 @@ Now we can start the services to test the setup:
     # service hostapd start
     # service dnsmasq start
 
+# Foreward traffic to local webserver
+
+Add the following line to /etc/dnsmasq.conf   
+`address=/#/192.168.0.1`   
+As soon as the rover has its own domain one can simply replace the '#' character with the given domain.   
+
+Our webserver needs to listen to port 80 in order to not append the portnumber to the domain. Otherwise we need to write the Rover URL like this:     
+`rover.com:8000`
+
+
 # Troubleshooting
 
 * DNSmasq logs to /var/log/daemon.log
 * `# service hostapd status` shows whether hostapd is still there
 * `# hostapd -dd /etc/hostapd/hostapd.conf` starts hostapd in debug mode
 * if DNS is not working, use `# ifconfig` to check if `wlan0` really uses IP 192.168.0.1. If not, fix it with `# ifconfig wlan0 192.168.0.1` 
+
+# Not yet working
+
+* https protocol is currently not working with our server. As a result we cannot connect to https urls or bookmarks
+* Androids connection check realizes that the rover is not connected to the www and redirects the traffic to UTMS
