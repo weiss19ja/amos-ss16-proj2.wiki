@@ -15,7 +15,7 @@ Accessible via Port: 0000
 
 Creating a peer-to-peer stream from the pi's camera to a target pc:
 
-  #### On the pi:
+#### On the pi:
 `sudo apt-get install netcat`
 `raspivid -t 0 -o - | nc 192.168.178.20 5001`
 
