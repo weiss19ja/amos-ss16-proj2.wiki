@@ -35,3 +35,9 @@ This way didn't work either because there was a minimum delay of about 3 while p
 
 `raspivid -o - -t 0 -n | cvlc -vvv stream:///dev/stdin --sout '#rtp{sdp=rtsp://:8554/}' :demux=h264`
  
+
+### Streaming with the ffmpeg library
+
+We also tried to create an flv or mp4 stream using the ffmpeg library as mplayer does.  
+But we didn't get it to work properly.  
+We still trying to figure out how mplayer does the encoding in time.
