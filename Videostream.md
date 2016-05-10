@@ -23,4 +23,15 @@ But the problem with this solution is that it's only possible to stream at exact
 
 #### On the target pc:
 `sudo apt-get install mplayer netcat`  
-`nc -l -p 5001 | mplayer -fps 31 -cache 1024 -`
+`nc -l -p 5001 | mplayer -fps 90 -cache 1024 -`
+
+
+### Streaming video via vlc player
+
+Another idea was to stream the video with vlc using RTSP.  
+This way didn't work either because there was a minimum delay of about 3 while playing around with different parameters.  
+
+#### Start the RTSP stream with vlc
+
+`raspivid -o - -t 0 -n | cvlc -vvv stream:///dev/stdin --sout '#rtp{sdp=rtsp://:8554/}' :demux=h264`
+ 
