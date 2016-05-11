@@ -6,10 +6,10 @@ To start the streaming 'openstream.sh' need to be executed.
 
 ### Stream Properties
 
-Resolution: xxx  
-Frames per Second: yyy  
-Codec: zzz  
-Accessible via Port: 0000
+Resolution: 640 x 480 
+Frames per Second: 24  
+Codec: Mpeg1  
+Accessible via Port: 8082
 
 ### Steaming via netcat and mplayer
 
