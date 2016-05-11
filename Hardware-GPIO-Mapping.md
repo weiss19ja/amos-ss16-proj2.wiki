@@ -1,8 +1,9 @@
 ## Collision Detection
 
+
 ```
  +-----+-----+--------------------------+------------------------
- | BCM | wPi |   Name  			|	Signal
+ | BCM | wPi |   Name  					|	Signal
  +-----+-----+--------------------------+------------------------
  |  27 |   2 | IR  Receiver Front Right | 	Signal Out 1
  |  22 |   3 | IR  Sender Front Right  	|	Signal In 1
