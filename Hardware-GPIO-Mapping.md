@@ -42,8 +42,8 @@
  |  23 |   4 | IR  Receiver Front Left 	|	Signal Out 2
  |  24 |   5 | IR  Sender Front Left 	|	Signal In 2
  +-----+-----+--------------------------+------------------------
- |  05 |  21 | IR  Receiver Back Left 	|	Signal Out 3
- |  06 |  22 | IR  Sender Back Left 	|	Signal In 3
+ |  13 |  23 | IR  Receiver Back Left 	|	Signal Out 3
+ |  19 |  24 | IR  Sender Back Left 	|	Signal In 3
  +-----+-----+--------------------------+------------------------
  |  20 |  28 | IR  Receiver Back Right 	|	Signal Out 4
  |  21 |  29 | IR  Sender Back Right 	|	Signal In 4
