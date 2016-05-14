@@ -41,3 +41,5 @@ This way didn't work either because there was a minimum delay of about 3 while p
 We also tried to create an flv or mp4 stream using the ffmpeg library as mplayer does.  
 But we didn't get it to work properly.  
 We still trying to figure out how mplayer does the encoding in time.
+A video can be captured from the camera to the harddrive with the following command (after having installed ffmpeg successfully)
+raspivid -t 0 -w 960 -h 540 -fps 25 -b 500000 -o - | ffmpeg -i - -vcodec copy myVideo.mp4
