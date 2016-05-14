@@ -42,4 +42,10 @@ We also tried to create an flv or mp4 stream using the ffmpeg library as mplayer
 But we didn't get it to work properly.  
 We still trying to figure out how mplayer does the encoding in time.
 A video can be captured from the camera to the harddrive with the following command (after having installed ffmpeg successfully)
-raspivid -t 0 -w 960 -h 540 -fps 25 -b 500000 -o - | ffmpeg -i - -vcodec copy myVideo.mp4
+`raspivid -t 0 -w 960 -h 540 -fps 25 -b 500000 -o - | ffmpeg -i - -vcodec copy myVideo.mp4`
+
+
+### Streaming with the RPi-Cam-Web-Interface
+http://elinux.org/RPi-Cam-Web-Interface#RaspiMJPEG
+This project also uses MJPEG, so it transfers pictures insteas of a video stream. It works quite well on the desktop-pc, but on the mobile phone the stream isn't too fluid.
+Another problem with this one is, that there is no license included in the project folder.
