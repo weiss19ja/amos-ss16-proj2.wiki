@@ -61,6 +61,13 @@ http://blog.miguelgrinberg.com/post/video-streaming-with-flask
 Gives an image-stream, delay is okay.
 But as always, no multi-client scenario possible. Very lightweight solution, however might cause problems on mobile devices due to huge amount of data.
 
-### Streaming via RTP-Server
+### Streaming via RTSP-Server
 https://github.com/mpromonet/h264_v4l2_rtspserver
-Needs cmake to be installed (which takes a long time to compile)
+Streams over RTSP, I can open it in VLC-Player, but delay is around 1 second
+Commands to install (you need to grab cmake first):
+'sudo modprobe -v bcm2835-v4l2
+git clone https://github.com/mpromonet/h264_v4l2_rtspserver.git
+cd h264_v4l2_rtspserver
+cmake .
+make install
+h264_v4l2_rtspserver -H <height> -W <width> -F <fps>'
