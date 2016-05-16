@@ -83,3 +83,12 @@ Commands to install (you need to grab cmake first):
 `make install`
 
 `h264_v4l2_rtspserver -H <height> -W <width> -F <fps>`
+
+I chose the following parameters, the 15 frames per second still delivered a smooth image: `h264_v4l2_rtspserver -H 480 -W 640 -F 15`
+
+
+After restarting the Pi, you need to execute `sudo modprobe -v bcm2835-v4l2` again before starting the server.
+
+Access the stream from VLC-media-player: Open VLC, press Ctrl + N.
+Now enter the adress the server printed out on start, should be something like: `rtsp://192.168.0.8:8554/unicast`
+Important: Tick the little checkbox on the bottom to get the advanced options. There put the caching value to 0 ms. This way your delay will be smaller.
