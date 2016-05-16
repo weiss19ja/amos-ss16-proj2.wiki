@@ -60,3 +60,7 @@ http://videos.cctvcamerapros.com/raspberry-pi/how-to-setup-video-streaming-serve
 http://blog.miguelgrinberg.com/post/video-streaming-with-flask
 Gives an image-stream, delay is okay.
 But as always, no multi-client scenario possible. Very lightweight solution, however might cause problems on mobile devices due to huge amount of data.
+
+### Streaming via RTP-Server
+https://github.com/mpromonet/h264_v4l2_rtspserver
+Needs cmake to be installed (which takes a long time to compile)
