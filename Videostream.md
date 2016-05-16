@@ -73,6 +73,7 @@ Streams over RTSP, I can open it in VLC-Player, until now I only tried unicast.
 Commands to install (you need to grab cmake first):
 
 `sudo modprobe -v bcm2835-v4l2`
+
 `sudo apt-get install liblivemedia-dev liblog4cpp5-dev`
 
 `git clone https://github.com/mpromonet/h264_v4l2_rtspserver.git`
