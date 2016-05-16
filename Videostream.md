@@ -47,27 +47,32 @@ A video can be captured from the camera to the harddrive with the following comm
 
 ### Streaming with the RPi-Cam-Web-Interface
 http://elinux.org/RPi-Cam-Web-Interface#RaspiMJPEG
+
 This project also uses MJPEG, so it transfers pictures insteas of a video stream. It works quite well on the desktop-pc, but on the mobile phone the stream isn't too fluid.
 Another problem with this one is, that there is no license included in the project folder.
 
 
 ### Streaming with Icecast
 https://www.tmplab.org/wiki/index.php/Streaming_Video_With_RaspberryPi
+
 Needs a server, so no solution for our purpose (Raspberry itself is too slow), also not Html5 compatible
 
 ### Streaming with Flask
 http://videos.cctvcamerapros.com/raspberry-pi/how-to-setup-video-streaming-server.html
+
 http://blog.miguelgrinberg.com/post/video-streaming-with-flask
+
 Gives an image-stream, delay is okay.
 But as always, no multi-client scenario possible. Very lightweight solution, however might cause problems on mobile devices due to huge amount of data.
 
 ### Streaming via RTSP-Server
 https://github.com/mpromonet/h264_v4l2_rtspserver
+
 Streams over RTSP, I can open it in VLC-Player, but delay is around 1 second
 Commands to install (you need to grab cmake first):
-'sudo modprobe -v bcm2835-v4l2
+`sudo modprobe -v bcm2835-v4l2
 git clone https://github.com/mpromonet/h264_v4l2_rtspserver.git
 cd h264_v4l2_rtspserver
 cmake .
 make install
-h264_v4l2_rtspserver -H <height> -W <width> -F <fps>'
+h264_v4l2_rtspserver -H <height> -W <width> -F <fps>`
