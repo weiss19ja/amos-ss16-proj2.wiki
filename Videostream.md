@@ -68,7 +68,7 @@ But as always, no multi-client scenario possible. Very lightweight solution, how
 ### Streaming via RTSP-Server
 https://github.com/mpromonet/h264_v4l2_rtspserver
 
-Streams over RTSP, I can open it in VLC-Player, but delay is around 1 second.
+Streams over RTSP, I can open it in VLC-Player, until now I only tried unicast.
 
 Commands to install (you need to grab cmake first):
 
