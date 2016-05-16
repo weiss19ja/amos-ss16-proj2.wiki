@@ -71,14 +71,14 @@ https://github.com/mpromonet/h264_v4l2_rtspserver
 Streams over RTSP, I can open it in VLC-Player, but delay is around 1 second
 Commands to install (you need to grab cmake first):
 
-`sudo modprobe -v bcm2835-v4l2
+`sudo modprobe -v bcm2835-v4l2`
 
-git clone https://github.com/mpromonet/h264_v4l2_rtspserver.git
+`git clone https://github.com/mpromonet/h264_v4l2_rtspserver.git`
 
-cd h264_v4l2_rtspserver
+`cd h264_v4l2_rtspserver`
 
-cmake .
+`cmake .`
 
-make install
+`make install`
 
-h264_v4l2_rtspserver -H <height> -W <width> -F <fps>`
+`h264_v4l2_rtspserver -H <height> -W <width> -F <fps>`
