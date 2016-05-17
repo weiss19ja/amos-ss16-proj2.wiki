@@ -40,4 +40,4 @@ I set up an example HTML file that utilizes the [Dash.js](https://github.com/Das
        </div>
     </body>
 
-This is where our luck is over. The file `/dash/live.mpd` exists and contains stream information (you can investigate it using `curl`). However, Dash.js cannot play any video :(
+This is where our luck is over. The file `/dash/live.mpd` exists and contains stream information (you can investigate it using `curl`). However, Dash.js cannot play any video 😢 
