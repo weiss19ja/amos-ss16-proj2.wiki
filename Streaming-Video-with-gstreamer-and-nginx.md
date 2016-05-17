@@ -13,3 +13,13 @@ After `make && sudo make install`ing nginx, I used [this](https://gist.github.co
 Start nginx. It should now be listening for a video transmission from localhost on port 1935. To provide the video stream we can use the following video pipeline:
     
     gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,format=I420,width=640,height=480,framerate=30/1" ! decodebin ! queue ! videoconvert ! omxh264enc ! "video/x-h264,stream-format=byte-stream,profile=baseline,low-latency=true,control-rate=variable,target-bitrate=5000000" ! h264parse ! flvmux streamable=true name=mux ! rtmpsink location="rtmp://localhost:1935/example/live live=1"
+
+Note the use of the encoder `omxh264enc` for hardware acceleration.
+
+## Accessing the RTMP stream
+
+I manage to view the stream in VLC by opening `rtmp://<raspberrypi-hostname>/example/live`. Unfortunately I experienced a delay of approximately 6 seconds. 
+
+## Using DASH
+
+If you read the nginx configuration above, you should notice that nginx is set up to provide DASH video. DASH allows live streaming to HTML5 enabled browsers that run a Javascript application. 
