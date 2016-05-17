@@ -20,6 +20,22 @@ Note the use of the encoder `omxh264enc` for hardware acceleration.
 
 I manage to view the stream in VLC by opening `rtmp://<raspberrypi-hostname>/example/live`. Unfortunately I experienced a delay of approximately 6 seconds. 
 
-## Using DASH
+## Using DASH (theoretical approach)
 
 If you read the nginx configuration above, you should notice that nginx is set up to provide DASH video. DASH allows live streaming to HTML5 enabled browsers that run a Javascript application. 
+
+I set up an example HTML file that utilizes the [Dash.js](https://github.com/Dash-Industry-Forum/dash.js) project:
+
+    <!DOCTYPE html5>
+    <script src="http://cdn.dashjs.org/latest/dash.all.min.js"></script>
+    <style>
+        video {
+           width: 640px;
+           height: 360px;
+        }
+    </style>
+    <body>
+       <div>
+           <video data-dashjs-player autoplay src="http://raspberrypi2.local/dash/live.mpd" controls></video>
+       </div>
+    </body>
