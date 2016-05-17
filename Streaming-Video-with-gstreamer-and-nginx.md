@@ -10,4 +10,6 @@ Next, we need to install nginx with the rtmp-server add-on. Unfortunately, the p
 
 After `make && sudo make install`ing nginx, I used [this](https://gist.github.com/m-hofmann/d4a53b0a2e2bc7ccef5947eb640cb8e1) config file `/etc/nginx/nginx.conf`.
 
-Start nginx. It should now be listening for a video transmission from localhost on port 1935. 
+Start nginx. It should now be listening for a video transmission from localhost on port 1935. To provide the video stream we can use the following video pipeline:
+    
+    gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,format=I420,width=640,height=480,framerate=30/1" ! decodebin ! queue ! videoconvert ! omxh264enc ! "video/x-h264,stream-format=byte-stream,profile=baseline,low-latency=true,control-rate=variable,target-bitrate=5000000" ! h264parse ! flvmux streamable=true name=mux ! rtmpsink location="rtmp://localhost:1935/example/live live=1"
