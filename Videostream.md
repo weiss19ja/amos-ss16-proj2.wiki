@@ -95,6 +95,27 @@ Access the stream from VLC-media-player: Open VLC, press Ctrl + N.
 Now enter the adress the server printed out on start, should be something like: `rtsp://192.168.0.8:8554/unicast`
 Important: Tick the little checkbox on the bottom to get the advanced options. There put the caching value to 0 ms. This way your delay will be smaller.
 
+{|
+! Item
+! Amount
+! Cost
+|-
+|Orange
+|10
+|7.00
+|-
+|Bread
+|4
+|3.00
+|-
+|Butter
+|1
+|5.00
+|-
+!Total
+|
+|15.00
+|}
 ### Streaming solutions overview
 
 {| 
@@ -106,4 +127,5 @@ Important: Tick the little checkbox on the bottom to get the advanced options. T
 | flash | probably | requires flash plugin -> not in mobile and depricated 
 | jpeg | no | high bandwidth required
 |}
+
 -------------------------
