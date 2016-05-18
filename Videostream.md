@@ -94,3 +94,16 @@ After restarting the Pi, you need to execute `sudo modprobe -v bcm2835-v4l2` aga
 Access the stream from VLC-media-player: Open VLC, press Ctrl + N.
 Now enter the adress the server printed out on start, should be something like: `rtsp://192.168.0.8:8554/unicast`
 Important: Tick the little checkbox on the bottom to get the advanced options. There put the caching value to 0 ms. This way your delay will be smaller.
+
+### Streaming solutions overview
+
+{| 
+! name 
+! multiple observer possible 
+! problem
+|-
+| vlc | probably | needs extern software -> not in browser and not mobile 
+| flash | probably | requires flash plugin -> not in mobile and depricated 
+| jpeg | no | high bandwidth required
+|}
+-------------------------
