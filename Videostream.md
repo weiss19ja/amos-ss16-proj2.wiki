@@ -97,10 +97,10 @@ Important: Tick the little checkbox on the bottom to get the advanced options. T
 
 ### Streaming solutions overview
 
-# name  | multiple observer possible | problem
-| vlc   |            probably        | needs extern software -> not in browser and not mobile 
+  name  | multiple observer possible | problem
+| vlc  -|            probably        | needs extern software -> not in browser and not mobile 
 | flash |            probably        | requires flash plugin -> not in mobile and depricated 
-| jpeg  |            no              | high bandwidth required
+| jpeg -|------------no--------------| high bandwidth required
 
 
 -------------------------
