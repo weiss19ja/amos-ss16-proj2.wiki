@@ -156,13 +156,23 @@ We've tried ffmpeg, vlc, raspivid, nc, uv4l, crtmpserver ... might as well try g
 
 First, install gstreamer-1.0 from the Raspbian repositories. Be sure to install gstreamer **1.0**, not **0.10** as the latter version does not provide hardware acceleration.
 
+If you have nginx already installed, you have to remove it before installing it from source code:
+
+    sudo apt-get remove nginx nginx-common
+    sudo apt-get purge nginx nginx-common
+    sudo apt-get autoremove
+
 Next, we need to install nginx with the rtmp-server add-on. Unfortunately, the packaged version of nginx in the Raspbian repositories does not come with the add-on. So we need to compile it manually. For this step, please refer to the official manuals [for nginx-rmtp](https://github.com/arut/nginx-rtmp-module/wiki/Tutorial).
+
+To access the camera as /dev/video0 you also have to run this command:
+
+    sudo modprobe bcm2835-v4l2
 
 ### Configuration
 
 After `make && sudo make install`ing nginx, I used [this](https://gist.github.com/m-hofmann/d4a53b0a2e2bc7ccef5947eb640cb8e1) config file `/etc/nginx/nginx.conf`.
 
-Start nginx. It should now be listening for a video transmission from localhost on port 1935. To provide the video stream we can use the following video pipeline:
+Start nginx. It should now be listening for a video transmission from localhost on port 1935. It is possible that port 1935 is already in use for another service at your device. So you have to choose another available port. Be aware that you have to replace the port in the nginx.conf and in the command below. To provide the video stream we can use the following video pipeline:
     
     gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,format=I420,width=640,height=480,framerate=30/1" ! decodebin ! queue ! videoconvert ! omxh264enc ! "video/x-h264,stream-format=byte-stream,profile=baseline,low-latency=true,control-rate=variable,target-bitrate=5000000" ! h264parse ! flvmux streamable=true name=mux ! rtmpsink location="rtmp://localhost:1935/example/live live=1"
 
@@ -194,13 +204,66 @@ I set up an example HTML file that utilizes the [Dash.js](https://github.com/Das
 
 This is where our luck is over. The file `/dash/live.mpd` exists and contains stream information (you can investigate it using `curl`). However, Dash.js cannot play any video 😢 
 
+### Using Video.js player to view the rtmp/mp4 stream on an html page
+
+The gstreamer solution is also working within the [video.js player](http://videojs.com/). You could use the html webside from the ffmpeg and crtmpserver solution. The only change you have to make is the video type (rtmp/mp4) and the source url.
+
+### Conclusion
+
+This approach has the same problems as streaming via ffmpeg and crtmpserver. It doesn't work on the mobile devices.
+
+## Streaming video with HLS
+
+After only getting desktop pc's streaming solutions to work we tried another solution which supports mobile devices web browsers.
+
+### Setup
+
+First you have to build and install ffmpeg from source code like the ffmpeg and crtmpserver solution. If you already installed ffmpeg over the raspbian repository you have to remove it.
+
+    cd /usr/src
+    git clone git://source.ffmpeg.org/ffmpeg.git
+    
+    cd ffmpeg
+    ./configure
+    make && make install
+
+The next step is to install the webserver of your choice. We for instance used nginx.
+
+### Starting the video stream
+
+Whit the following command the video stream is started:
+
+    raspivid -n -w 720 -h 405 -fps 25 -vf -t 86400000 -b 1800000 -ih -o - | ffmpeg -y -i - -c:v copy -map 0:0 -f ssegment -segment_time 4 -segment_format mpegts -segment_list ./stream.m3u8 -segment_list_size 720 -segment_list_flags live -segment_list_type m3u8 "%08d.ts"
+
+This approach is creating segments of the live stream with a specific time set by the -segment_time tag and a .m3u8 stream file where the segments are listed. Be aware that you have to remove the segments \*.ts and the \*.m3u8 files after your video stream session.
+
+## Embedding the .m3u8 playlist in a webpage
+
+To view the stream we created a simple html page:
+
+    <html>
+        <head>
+            <title>PiVid</title>
+        </head>
+        <body>
+            <video controls width="1280" height="720" >
+                <source src="stream.m3u8" type="application/x-mpegURL" />
+            </video>
+        </body>
+    </html>
+
+## Conclusion
+
+This solution was tested with an iPhone and an iPad and was showing the live stream in the browser. The disavantages of this solution are that the video stream has a minimum delay of 6 seconds and doesn't work with Firefox and Google Chrome on Ubuntu.
+
 # Streaming solutions overview
 
 | name  | multiple observer possible | problem
 | ------------- | ------------- | ------------- |
 | vlc | probably | needs extern software -> not in browser and not mobile |
-| flash | probably | requires flash plugin -> not in mobile and depricated |
+| flash | yes | requires flash plugin -> not in mobile and depricated |
 | jpeg | no | high bandwidth required |
+| hlc | yes | not working with desktop browsers | 
 
 
 -------------------------
