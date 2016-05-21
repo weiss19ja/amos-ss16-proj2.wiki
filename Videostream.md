@@ -1,3 +1,15 @@
+# Streaming solutions overview
+
+| name  | multiple observer possible | problem
+| ------------- | ------------- | ------------- |
+| vlc | probably | needs extern software -> not in browser and not mobile |
+| flash | yes | requires flash plugin -> not in mobile and depricated |
+| jpeg | no | high bandwidth required |
+| hlc | yes | not working with desktop browsers |
+| uv4l | yes and no | There is the possibility to add more observers but the problem is the video delay is getting greater with every new observer
+
+-------------------------
+
 # Browser-based solutions
 
 ## MPEG Streaming with jsmpeg
@@ -237,7 +249,7 @@ Whit the following command the video stream is started:
 
 This approach is creating segments of the live stream with a specific time set by the -segment_time tag and a .m3u8 stream file where the segments are listed. Be aware that you have to remove the segments \*.ts and the \*.m3u8 files after your video stream session.
 
-## Embedding the .m3u8 playlist in a webpage
+### Embedding the .m3u8 playlist in a webpage
 
 To view the stream we created a simple html page:
 
@@ -252,18 +264,61 @@ To view the stream we created a simple html page:
         </body>
     </html>
 
-## Conclusion
+### Conclusion
 
 This solution was tested with an iPhone and an iPad and was showing the live stream in the browser. The disavantages of this solution are that the video stream has a minimum delay of 6 seconds and doesn't work with Firefox and Google Chrome on Ubuntu.
 
-# Streaming solutions overview
+## Streaming video with UV4L MMAL
 
-| name  | multiple observer possible | problem
-| ------------- | ------------- | ------------- |
-| vlc | probably | needs extern software -> not in browser and not mobile |
-| flash | yes | requires flash plugin -> not in mobile and depricated |
-| jpeg | no | high bandwidth required |
-| hlc | yes | not working with desktop browsers | 
+This approach is streaming with the MJPEG library and is using the raspberry pi's camera driver to access the image information.
 
+### Setup
 
--------------------------
+First you have to install the camera driver and some other additional packages:
+
+	curl http://www.linux-projects.org/listing/uv4l_repo/lrkey.asc | sudo apt-key add -
+	
+	Add the following line to the file /etc/apt/sources.list
+	// deb http://www.linux-projects.org/listing/uv4l_repo/raspbian/ wheezy main
+
+	sudo apt-get update
+	sudo apt-get install uv4l uv4l-raspicam
+	
+	sudo apt-get install uv4l-raspicam-extras
+	
+	sudo apt-get install uv41-webrtc
+
+After installing the packages you have to configure the uv4l-raspicam settings at `/etc/uv4l/uv4l-raspicam.conf`. Please search the following keys and edit them in the file:
+
+	server-option = --max-streams=150
+	
+	encoding = jpeg
+	width = 800
+	height = 600
+	framerate = 25
+	
+If you like to you could also use your customized encoding, width, height and framerate but you have to edit the server-option max streams because the default value is limited to 3 clients.
+
+After you applied your settings you have to restart the uv4l-raspicam service:
+
+	sudo service uv4l_raspicam restart
+	
+### Accessing the video stream
+
+If the setup is done you can access the stream by visiting `<IP-Address of your Pi>:8080/stream`. Now youl should see the MJPEG stream in your browser.
+
+### Embbeding the MJPEG image inside a webpage
+
+For embdding the "video stream" we used the follwing html webpage:
+
+	<!DOCTYPE HTML>
+	<head>
+		<title>Pi Live Stream</title>
+	</head>
+	<body>
+		<img src="<IP-Address of your Pi>:8080/stream/video.jpeg" style="width: 800px; height: 600px;" />
+	</body>
+	
+### Conclusion
+
+This solution is working on desktop pc's as well as on mobile devices. The problem with this solution is that the delay increases with more connected clients.
