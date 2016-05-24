@@ -11,7 +11,7 @@ After installing the components the raspberry will reboot and the camera server 
 
 ## Accessing the stream
 
-If you would like to have a more detailed version or to install the components manually please find a manual documentation in the [video stream section of the wiki](https://github.com/weiss19ja/amos-ss16-proj2/wiki/Videostream). You only should copy after the manual installation the uv4l-raspicam.conf to `/etc/uv4l/` and restart the service:
+If you would like to have a more detailed version or to install the components manually please find a manual documentation in the [video stream section of the wiki](https://github.com/weiss19ja/amos-ss16-proj2/wiki/Videostream) at the section `Streaming video with UV4L MMAL`. You only should copy after the manual installation the uv4l-raspicam.conf to `/etc/uv4l/` and restart the service:
 
         sudo service uv4l_raspicam restart
 
