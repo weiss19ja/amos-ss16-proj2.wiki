@@ -290,9 +290,9 @@ First you have to install the camera driver and some other additional packages:
 
 After installing the packages you have to configure the uv4l-raspicam settings at `/etc/uv4l/uv4l-raspicam.conf`. Please search the following keys and edit them in the file:
 
-	server-option = --max-streams=150
+	server-option = --max-streams=15
 	
-	encoding = jpeg
+	encoding = mjpeg
 	width = 800
 	height = 600
 	framerate = 25
@@ -322,3 +322,9 @@ For embdding the "video stream" we used the follwing html webpage:
 ### Conclusion
 
 This solution is working on desktop pc's as well as on mobile devices. The problem with this solution is that the delay increases with more connected clients.
+
+## Hybrid solution with uv4l and gstreamer
+
+We tried to make a hybrid solution with the purpose to spilt the desktop browser and the mobile browser traffic. The idea was to use the above described uv4l solution as a poster in the html video tag and show it if the browser couldn't open the rtmp/mp4 stream. 
+To get this solution to work we tried to install [v4l2loopback](https://github.com/umlaeute/v4l2loopback) so we could access the camera output multiple times.
+The problem with the solution was that we were not able to build the v4l2loopback because there were no linux headers for the current raspian jessie available. Therefore we tried to build the current linux headers from source and we also tried to downgrade the kernel version but this also didn't solve our problem.
