@@ -8,6 +8,8 @@
 | hlc | yes | not working with desktop browsers |
 | uv4l | yes and no | There is the possibility to add more observers but the problem is the video delay is getting greater with every new observer
 
+After all research we found out that the uv4l solution fitts best for our purposes. To set it up please find at our wiki the [installing and running video stream site](https://github.com/weiss19ja/amos-ss16-proj2/wiki/Installing-and-running-video-stream).
+
 -------------------------
 
 # Browser-based solutions
