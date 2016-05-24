@@ -7,7 +7,7 @@ After this you only have to execute the install script as root:
 
         sudo ./installuv4l.sh
 
-After installing the components the raspberry will reboot and the camera server is running.
+After installing the components the raspberry will reboot and the camera server is running. After the reboot the uv4l_raspicam service will start automatically and the camera will only turn on if a client connects to the stream.
 
 ## Accessing the stream
 
