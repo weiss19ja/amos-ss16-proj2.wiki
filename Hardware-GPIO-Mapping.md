@@ -1,3 +1,5 @@
+This Page serves as overview over the current GPIO mapping, as well as a mapping for the collision detection hardware.
+
 ## Hardware GPIO Mapping general
 
 ```
