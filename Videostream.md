@@ -1,4 +1,5 @@
 # Streaming solutions overview
+This page shows all the possible streaming solutions that were tested, as well as issues and statistics concerning these solutions. 
 
 | name  | multiple observer possible | problem
 | ------------- | ------------- | ------------- |
