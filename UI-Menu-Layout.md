@@ -8,8 +8,8 @@ The general layout of the UI shall follow these guidelines:
 * Drive Control (non-clickable)
     * Driving only (clickable)
 * Camera Control (non-clickable)
-    * Camera View (clickable)
     * Camera Movement (clickable)
+    * Camera View (clickable)
 * About (clickable)
 
 ## On Mobile Devices (Smartphones)
