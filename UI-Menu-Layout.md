@@ -4,13 +4,12 @@ The general layout of the UI shall follow these guidelines:
 
 ### Menu Entries
 
-* Driver Controller (non-clickable)
-    * Drive
-    *
-* Camera Controller (non-clickable)
-    * Observer
-    * Camera Movement
-    * Camera & Collisions
+* Rover Control (clickable)
+* Drive Control (non-clickable)
+    * Driving only (clickable)
+* Camera Control (non-clickable)
+    * Camera View (clickable)
+    * Camera Movement (clickable)
 
 ## On Mobile Devices (Smartphones)
 
