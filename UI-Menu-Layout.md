@@ -21,6 +21,6 @@ The general layout of the UI shall follow these guidelines:
     * Driving only (clickable, no stream, with collisions)
     * Emergency Stop (clickable, only one stop button)
 * Camera Control (non-clickable)
-    * Camera View (clickable)
-    * Camera Movement (clickable)
+    * Camera View (clickable, only stream)
+    * Camera Movement (clickable, stream and camera movement)
 * About (clickable)
