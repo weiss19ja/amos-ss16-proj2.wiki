@@ -4,9 +4,9 @@ The general layout of the UI shall follow these guidelines:
 
 ### Menu Entries
 
-* Driver
+* Driver (non-clickable)
     * Drive
-* Camera Controller
+* Camera Controller (non-clickable)
     * Observer
     * Camera Movement
     * Camera & Collisions
