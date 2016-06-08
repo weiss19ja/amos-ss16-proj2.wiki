@@ -18,6 +18,8 @@ The general layout of the UI shall follow these guidelines:
 
 * Drive Control (non-clickable)
     * Camera & Driving (clickable, with stream, no collisions)
+      * macht hier nicht "with collisions" mehr Sinn, um eine Einheitliche Sicht zu haben?
+   
     * Driving only (clickable, no stream, with collisions)
     * Emergency Stop (clickable, only one stop button)
 * Camera Control (non-clickable)
