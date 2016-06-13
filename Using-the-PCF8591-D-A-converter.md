@@ -25,4 +25,8 @@ By default, the A/D inputs are wired to components on the board - light sensor, 
 
 It prints four readings from the A/D converters. `value 3` should be 255. Now turn the potentiometer all the way in the other direction and execute the script again. The value should have changed to 0. If all this works your PCF8591 is wired correctly and working!
 
+## Connecting the IR sensors
+
+Remove all three jumpers from the A/D board. They connected the on-board sensors to the analog inputs, which we now need for our custom IR sensors. Connect the wire coming from your IR sensor to `AIN0` on the board. 
+
 ## Software
