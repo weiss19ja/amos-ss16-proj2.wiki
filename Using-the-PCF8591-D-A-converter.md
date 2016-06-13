@@ -44,3 +44,18 @@ Reading the baseline allows us to determine the influence of environmental light
 The complete testing script can be found at [this gist](https://gist.github.com/m-hofmann/6c13a672a8e87fd5c47550513ed21979). The file also contains logic to print the values and calculate a percentage out of the raw sensor readings.
 
 ## Results
+
+Sensor readings showed a permanent base measurement of around 20 in a dimly lit room (in a range from 0 to 255). 
+Next, percentage values were calculated out of actual sensor readings with the IR LED enabled. These percentages were already made with the baseline being compensated for.
+
+Due to IR light being scattered by the environment, a permanent sensor reading of around 20 % was present. It was therefore decided to use the following rating for distances:
+* over 30 %: collision (far)
+* over 40 %: collision (medium)
+* over 50 %: collision (close)
+
+Note that the values due not follow a logarithmic scale as they probably should. This is due to the fact that there is a strong dependency remaining on the material that is used for IR light reflection:
+* Using a piece of aluminum sheet metal, a far collision was detected as soon as the metal was as close as 30 cm.
+* Using the author's hand, a far collision was detected as soon as the hand was as close as 10 cm.
+
+In the first case, sensor readings also were strongly depending on the orientation of the metal.
+
