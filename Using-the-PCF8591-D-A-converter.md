@@ -41,4 +41,6 @@ It works as follows:
 
 Reading the baseline allows us to determine the influence of environmental lighting on our distance readings. 
 
+The complete testing script can be found at [this gist](https://gist.github.com/m-hofmann/6c13a672a8e87fd5c47550513ed21979). The file also contains logic to print the values and calculate a percentage out of the raw sensor readings.
+
 ## Results
