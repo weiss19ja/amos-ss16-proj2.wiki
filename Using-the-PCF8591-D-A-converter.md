@@ -30,3 +30,15 @@ It prints four readings from the A/D converters. `value 3` should be 255. Now tu
 Remove all three jumpers from the A/D board. They connected the on-board sensors to the analog inputs, which we now need for our custom IR sensors. Connect the wire coming from your IR sensor to `AIN0` on the board. 
 
 ## Software
+
+We will now use a Python script to obtain the sensor readings. The script also triggers the IR LED next to the sensor. 
+
+It works as follows:
+* The LED is turned off.
+* A sensor reading of the so called baseline is taken.
+* The LED is turned on.
+* The distance reading is taken.
+
+Reading the baseline allows us to determine the influence of environmental lighting on our distance readings. 
+
+## Results
