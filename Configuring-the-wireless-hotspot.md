@@ -65,7 +65,7 @@ Now we can start the services to test the setup:
     # service hostapd start
     # service dnsmasq start
 
-# Foreward traffic to local webserver
+# Forward traffic to local webserver
 
 Add the following line to /etc/dnsmasq.conf   
 `address=/#/192.168.0.1`   
@@ -74,6 +74,18 @@ As soon as the rover has its own domain one can simply replace the '#' character
 Our webserver needs to listen to port 80 in order to not append the portnumber to the domain. Otherwise we need to write the Rover URL like this:     
 `rover.com:8000`
 
+# Running without a password
+
+Attention: This configuration is insecure! Only use it for demo purposes. Edit your `hostapd.conf` like this:
+
+    interface=wlan0
+    driver=rtl871xdrv
+    ssid=ROVER
+    hw_mode=g
+    channel=6
+    macaddr_acl=0
+    auth_algs=1
+    ignore_broadcast_ssid=0
 
 # Troubleshooting
 
