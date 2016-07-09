@@ -89,7 +89,7 @@ Attention: This configuration is insecure! Only use it for demo purposes. Edit y
 
 # Operating with different IP addresses
 
-The rover's IP address can be configured. This is useful if the rover is connected to a developer's PC that in turn is connected to a gateway that has the IP `192.168.0.1`. To set your custom IP address, just replace the `192.168.0.1` in `hostapd.conf`, `dnsmasq.conf`, and `interfaces` by your own IP. Keep in mind to only use an IP address that is valid for home networks -- in our setup we use `192.168.42.1` and `192.168.23.1`.
+The rover's IP address can be configured. This is useful if the rover is connected to a developer's PC that in turn is connected to a gateway that has the IP `192.168.0.1`. To set your custom IP address, just replace the `192.168.0.1` in `hostapd.conf`, `dnsmasq.conf`, and `interfaces` by your own IP. Keep in mind to only use an IP address that is valid for home networks -- in our setup we use `192.168.42.1` and `192.168.23.1`. Keep in mind to also adjust the IP range for dnsmasq's DHCP range.
 
 # Troubleshooting
 
